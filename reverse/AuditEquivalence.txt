@@ -1,0 +1,26 @@
+Independent.Reverse.tile_to_unitary {N : ℕ} [NeZero N] (A T : Finset (ZMod N))
+  (h : Function.Bijective fun z => ↑z.1 + ↑z.2) :
+  ∃ B,
+    A.Nonempty ∧
+      A.card = B.card ∧
+        have U :=
+          Matrix.of fun x y => Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+        U.conjTranspose * U = 1
+Independent.Reverse.three_square_iff {N p q r : ℕ} [NeZero N] {A : Finset (ZMod N)} (hp : Nat.Prime p)
+  (hq : Nat.Prime q) (hr : Nat.Prime r) (hpq : p < q) (hqr : q < r) (he : N = (p * q * r) ^ 2) :
+  FugledeCyclic.IsSpectral N A ↔ FugledeCyclic.Tiles N A
+Independent.Reverse.three_square_holds {N p q r : ℕ} [NeZero N] (hp : Nat.Prime p) (hq : Nat.Prime q) (hr : Nat.Prime r)
+  (hpq : p < q) (hqr : q < r) (he : N = (p * q * r) ^ 2) : FugledeCyclic.FugledeHolds N
+Independent.Reverse.literal_equivalence {N p q r : ℕ} [NeZero N] (hp : Nat.Prime p) (hq : Nat.Prime q)
+  (hr : Nat.Prime r) (hpq : p < q) (hqr : q < r) (he : N = (p * q * r) ^ 2) (A : Finset (ZMod N)) :
+  (∃ B,
+      A.Nonempty ∧
+        A.card = B.card ∧
+          have U :=
+            Matrix.of fun x y => Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+          U.conjTranspose * U = 1) ↔
+    ∃ T, Function.Bijective fun z => ↑z.1 + ↑z.2
+'Independent.Reverse.tile_to_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.three_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.three_square_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.literal_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]

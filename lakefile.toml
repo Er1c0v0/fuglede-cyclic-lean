@@ -1,0 +1,9 @@
+name = "independent_proof"
+version = "0.1.0"
+defaultTargets = ["Fuglede"]
+[[require]]
+name = "FugledeCyclic"
+git = "https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4.git"
+rev = "f37d1a414b28823c9a151c5403edd9ced82377ba"
+[[lean_lib]]
+name = "Fuglede"

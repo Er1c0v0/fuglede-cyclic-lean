@@ -1,0 +1,30 @@
+CyclicT2Completion.actual_cyclic_tiling_T2 {N : ℕ} [NeZero N] (A B : AddMonoidAlgebra ℤ (ZMod N))
+  (hA : ∀ (x : ZMod N), A.coeff x = 0 ∨ A.coeff x = 1) (hB : ∀ (x : ZMod N), B.coeff x = 0 ∨ B.coeff x = 1)
+  (htile : A * B = StripeCollapse.constantMask 1) :
+  T2Induction.PolynomialT2 (CanonicalMaskPolynomial.maskPolynomial A) ∧
+    T2Induction.PolynomialT2 (CanonicalMaskPolynomial.maskPolynomial B)
+Independent.Reverse.indicator_tiling {N : ℕ} [NeZero N] {A D : Finset (ZMod N)} (h : FugledeCyclic.TilesWith N A D) :
+  indicator A * indicator D = StripeCollapse.constantMask 1
+Independent.Reverse.tiling_mixed {N : ℕ} [NeZero N] {A D : Finset (ZMod N)} (h : FugledeCyclic.TilesWith N A D) :
+  Mixed A
+Independent.Reverse.spectrum_of_mixed {N : ℕ} [NeZero N] {A D : Finset (ZMod N)} (h : FugledeCyclic.TilesWith N A D)
+  (hm : Mixed A) : FugledeCyclic.IsSpectralPair N A (Finset.image frequency Finset.univ)
+Independent.Reverse.explicit_pair {N : ℕ} [NeZero N] {A D : Finset (ZMod N)} (h : FugledeCyclic.TilesWith N A D) :
+  FugledeCyclic.IsSpectralPair N A (commonFrequencies D)
+Independent.Reverse.cyclic_common {N : ℕ} [NeZero N] (D : Finset (ZMod N)) : FugledeCyclic.CommonSpectrum D
+Independent.Reverse.tile_to_spectral {N : ℕ} [NeZero N] {A : Finset (ZMod N)} (h : FugledeCyclic.Tiles N A) :
+  FugledeCyclic.IsSpectral N A
+Independent.Reverse.cyclic_orthogonal {N : ℕ} [NeZero N] (A T : Finset (ZMod N))
+  (h : Function.Bijective fun z => ↑z.1 + ↑z.2) :
+  ∃ B,
+    A.Nonempty ∧
+      A.card = B.card ∧
+        ∀ u ∈ B, ∀ v ∈ B, u ≠ v → ∑ x ∈ A, Complex.exp (2 * ↑Real.pi * Complex.I * ↑(x * (u - v)).val / ↑N) = 0
+'CyclicT2Completion.actual_cyclic_tiling_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.indicator_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.tiling_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.spectrum_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.explicit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.cyclic_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.tile_to_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Reverse.cyclic_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]

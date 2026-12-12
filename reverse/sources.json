@@ -1,0 +1,191 @@
+{
+  "author": "Jitendra Prajapati",
+  "repository": "https://github.com/infinityscroll/coven-meyerowitz-t2",
+  "commit": "46d697305f341e62fa11aa3f5deee20bbf3e4914",
+  "original_lean": "4.23.0",
+  "target_lean": "4.35.0",
+  "target_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "target_uyar": "f37d1a414b28823c9a151c5403edd9ced82377ba",
+  "modules": [
+    {
+      "path": "formal/StripeCollapse.lean",
+      "git_blob": "fbb94a25db7eb16bf155e87601c2b15398968f8e",
+      "source_sha256": "b0d1cd0afb8937840f07559afd1dda9d3332bac6edf4565d25e3cfae605cd6ce",
+      "adapted_sha256": "404de93085528906e7bd22213a7e1d0f2c640f3063c1b119bde0106a9d166b71"
+    },
+    {
+      "path": "formal/CyclicEvaluation.lean",
+      "git_blob": "0a2b74d345510d4eb27e77f17fac41531f2f0894",
+      "source_sha256": "43e2fb507ab21accc88e04e1b5de5d6cc432eaae77cdf48387f0bf29fafd2388",
+      "adapted_sha256": "3d44b19fc165af32c8d686824247599b45e4e9cdd15db89ca3c79ae5e7244fa6"
+    },
+    {
+      "path": "formal/FiberMass.lean",
+      "git_blob": "a4e375db243ccae1218ea12ccc887f9a93901bb3",
+      "source_sha256": "14137bff609a74e5c3c4bc2efcd26ff39653507b639e3b0f3580466852bbab63",
+      "adapted_sha256": "8858b79584ba669d0951777cc37b113305caf813d585aab3d663a8bfa60fe9b9"
+    },
+    {
+      "path": "formal/RelativeCyclotomic.lean",
+      "git_blob": "eae27befd2b9559b8eb2205c103ab77f7470e3e5",
+      "source_sha256": "22611ac069ac045249e6a9d7f2407e1dbd354af6ec5a0ff5dbfc216aa8f4e7da",
+      "adapted_sha256": "22611ac069ac045249e6a9d7f2407e1dbd354af6ec5a0ff5dbfc216aa8f4e7da"
+    },
+    {
+      "path": "formal/CanonicalMaskPolynomial.lean",
+      "git_blob": "c90beda8a7178d730c3f06bc5bc298a6d44ad2e1",
+      "source_sha256": "897d556d95460e61649856d3ad32cba0766c5314d923f4348dde3238ad73c36b",
+      "adapted_sha256": "f988cb1671719111d79f52ec05aa1f69e524626948ed63d8d03e99470ab98e73"
+    },
+    {
+      "path": "formal/RamifiedCyclotomic.lean",
+      "git_blob": "79d23bfa9b4a8ce896a44c6371f59d0452228228",
+      "source_sha256": "ad5d072b8c2174a8fe222936a0e6078dc922403f43ba8548fc809996e75a772f",
+      "adapted_sha256": "ad5d072b8c2174a8fe222936a0e6078dc922403f43ba8548fc809996e75a772f"
+    },
+    {
+      "path": "formal/CyclicFiberEvaluation.lean",
+      "git_blob": "914cd0dc0f90cf909853df4b5b783e6be030fe15",
+      "source_sha256": "5583eeaa6cbab355c0141b6635b5357d8a676f51885088e1ef98809168247621",
+      "adapted_sha256": "16afc65b56aa27a420cc7ede8861df963c63de25d52a9e758164f86336343f8c"
+    },
+    {
+      "path": "formal/PrimeCharacter.lean",
+      "git_blob": "616317e41dda8cf3235a47dcd8bca2e3b901b48e",
+      "source_sha256": "041e25ef102f1218ac419cbfcc3d8da97a1b0f658fa6766f3cb20aa274bc3e4d",
+      "adapted_sha256": "041e25ef102f1218ac419cbfcc3d8da97a1b0f658fa6766f3cb20aa274bc3e4d"
+    },
+    {
+      "path": "formal/CoprimeTilingFibers.lean",
+      "git_blob": "62e1c9e0bc2cf3b53ccb8119b5353c4213918c58",
+      "source_sha256": "fdd1470869228297fe59c3cb57f8122f267740e260bb74830e233da3025211f3",
+      "adapted_sha256": "f091740e7be2fe0d79307d19afd9ff258755be0533a3db524a19e499c70d26ed"
+    },
+    {
+      "path": "formal/PhaseTilings.lean",
+      "git_blob": "a15aec29b4b706cc862b7cb05e453c31d4196266",
+      "source_sha256": "f610b065d86569c88fc75a63d06110f04d50f3c50bec40b90284eb19ac37c796",
+      "adapted_sha256": "a95476a53f9303b987af49763e885f5515a94abab7276d7b0d33634f22dd6cc3"
+    },
+    {
+      "path": "formal/FiberProductBoolean.lean",
+      "git_blob": "26b73c8419367d5981651fa2d04d106a7e2da16d",
+      "source_sha256": "92f2214b5a5d82a5cd52164a78ebce8272f63cfd6551d63c6b0f2266a032da17",
+      "adapted_sha256": "0e4ab952acb5abe07d22b39b3a0b4d05d1b06add0487ef4a93ab2466bac6d142"
+    },
+    {
+      "path": "formal/PeriodicDescent.lean",
+      "git_blob": "62472c30d0bee3525c3c794cc45d75bd9e005df5",
+      "source_sha256": "d3e25beb8ce36ae1aab5df39a980a43fc176284fd47164e261525b96c94886b6",
+      "adapted_sha256": "2ec186e1cf8aeb5cd57cf81eacfde75c0f7f4940bdee1cda2b6b89e0c3ad74d0"
+    },
+    {
+      "path": "formal/PeriodicFactorization.lean",
+      "git_blob": "fb0c98be3796498b106adaac21c2bce9964a6a4b",
+      "source_sha256": "25477f587b5eba52087fb826fb6c8dca17244821699438c4fe42331396ee143d",
+      "adapted_sha256": "9cc55c6d1685a7ff13c34f281e8da7a96ba8524ef3094261107284cc7f2f3209"
+    },
+    {
+      "path": "formal/BooleanStripes.lean",
+      "git_blob": "eba65677c0fc51b7e95cc8526a1e076765503598",
+      "source_sha256": "98325d728f8a8c8137a16fcf6ffd6f1ac0f21e124bac51d6d3d9de5788ddff3f",
+      "adapted_sha256": "e2be135315e03384ee1a9b01966c0870e94a9665227f0e4d884fc98df1c0d912"
+    },
+    {
+      "path": "formal/MatrixCollapse.lean",
+      "git_blob": "6b5839c54990cd8ecdb823a161b3bf4d981a9350",
+      "source_sha256": "62df9f200293dae06b5f127a274266ec915a04fbc971b6c1093275e16c7acda6",
+      "adapted_sha256": "73d582d01a9a5bf99671a8db5d8a30bff26ba9d0f1e952e069e9a948a46e52cc"
+    },
+    {
+      "path": "formal/PeriodicMatrixCollapse.lean",
+      "git_blob": "4bface190178db363d92a896970ea7cbb6d402b2",
+      "source_sha256": "a9eb1dd3d811485c16903a8d28beae85b7fd66c8b8a6a03ac9feb617c9b89b41",
+      "adapted_sha256": "b9d6f7837d8c82d8d3f184c21fb81b12fae32a26394793090526e58a922b6206"
+    },
+    {
+      "path": "formal/PeriodicPhaseReduction.lean",
+      "git_blob": "85f7c63430b969a64472dc068db5c0613b84f3e5",
+      "source_sha256": "629fb68d5958f6657bf130d4c751df198a55ca9c8614b6cf5e5e32b0fa43186d",
+      "adapted_sha256": "f80972ea4df96ad7bfa51df62fe5fe199e2a64a6905d0a1dc12054727d72cd0f"
+    },
+    {
+      "path": "formal/FourierPeriod.lean",
+      "git_blob": "5637dcbe9108f04bef04d605c68bf5e9806559ab",
+      "source_sha256": "e8fef1a2213e88f0a77758a8832f67c88e7a98848f2b82c60157cc8780ba496c",
+      "adapted_sha256": "83b1cb9f6b15e01ce24dc017d5d170d2b99f4e35f1e7ec7b984831387fc88250"
+    },
+    {
+      "path": "formal/SpectralIdentities.lean",
+      "git_blob": "b0e5f26ab50a54037863f70d009445aa7db3f105",
+      "source_sha256": "11256be4c697efb427f0b9ae37dd2660cb829a8305fbe2ab53d4a456c1241d89",
+      "adapted_sha256": "0b1b7cc90d652f4787b1f575dc16b59fb6ab9e155957d1f404b3dfbbde2f7c86"
+    },
+    {
+      "path": "formal/DephasedMasks.lean",
+      "git_blob": "49e1467bbcbff051581a100fe054490135531002",
+      "source_sha256": "81edc37c1eefd617ec66a1b7170b128685ba1a28ee684726ce1cd47f72b70154",
+      "adapted_sha256": "8ce471fd84972f8a96baa787372f6a95f9fdd52849f0ceeaf792a65f8e839a8d"
+    },
+    {
+      "path": "formal/ResidueGrading.lean",
+      "git_blob": "b460daa043368e95a245cbbd5ec95d9fc6678ee0",
+      "source_sha256": "c8bd7bb514cd72350e2ccf979073b2b3d0f0288a7729614f4271aad66e2dadb9",
+      "adapted_sha256": "c8bd7bb514cd72350e2ccf979073b2b3d0f0288a7729614f4271aad66e2dadb9"
+    },
+    {
+      "path": "formal/PhaseIsolation.lean",
+      "git_blob": "5091b4538b46b8d26632c9c7fdb6f30631439e76",
+      "source_sha256": "b8a30c0d130a39a8c2c567449a05351b5203f8990cea325843c398df84e934fa",
+      "adapted_sha256": "b8a30c0d130a39a8c2c567449a05351b5203f8990cea325843c398df84e934fa"
+    },
+    {
+      "path": "formal/PrimeDirectionArithmetic.lean",
+      "git_blob": "7ee300901b1b50f2b70ddeddad70c92c29ce59bd",
+      "source_sha256": "76840d7a36a256c63dfe8c0e5f7a7d2f2dc20f37cadb68a2fae7d7f73cb4e036",
+      "adapted_sha256": "76840d7a36a256c63dfe8c0e5f7a7d2f2dc20f37cadb68a2fae7d7f73cb4e036"
+    },
+    {
+      "path": "formal/PrimaryAllocation.lean",
+      "git_blob": "54bf018cd50a94b697c84c768ac6314c7c9294e9",
+      "source_sha256": "5a665eccc015a16f86daf5c32353442ee3081470bf3ae72e5cdd1176be11f281",
+      "adapted_sha256": "ea86f0123c62a39a744efd5e7f9fa0191fd1595354dc094b195eb84c1f9feab5"
+    },
+    {
+      "path": "formal/CommonComplementLift.lean",
+      "git_blob": "8ed7cf2c8765cedba7c915e5d8b3a9948a51b0db",
+      "source_sha256": "c5623815c92f24668f3274ae5667d0694f6ce4f0c4416202d75022dcc71da1af",
+      "adapted_sha256": "376f7ee796fdca746681d17bc7da065db6f8926a9f8c866db39eb4925fcf2037"
+    },
+    {
+      "path": "formal/T2Induction.lean",
+      "git_blob": "2d1ccfb153778d3641f148ce08760d910e74f736",
+      "source_sha256": "67e5f4b61798586bb6de0e8142964265b11e632dc07ce9cd4c14360672c87302",
+      "adapted_sha256": "971c2399733884b19482f83efcf1fedb67ac35c9ec046b570bf36b84473aba91"
+    },
+    {
+      "path": "formal/ActualTilingSpectra.lean",
+      "git_blob": "3166acf46727f1dcddfebcae9cbd0cf9088799a1",
+      "source_sha256": "5321ccecdfabd2e8bd35a39ed883c206ca943a00a34bcbffe069a0a5835ad690",
+      "adapted_sha256": "c3e39204e4f521b4357a9540c37311e44ebb8cf1728ebfb4693945f3c8fb620f"
+    },
+    {
+      "path": "formal/ActualPrimeReduction.lean",
+      "git_blob": "4a0bf4b86cb93b8f2714e0e3d70707474886037c",
+      "source_sha256": "24ab69a0d87f0e1ac396bcaed223805a682492dfb09c643569f36555554fa02f",
+      "adapted_sha256": "6bb2ec999e6183781f25683aeb2a395681dab4bf723ac0a3ef77b87d2da8d0ab"
+    },
+    {
+      "path": "formal/ActualIntegerReduction.lean",
+      "git_blob": "82c77e78af67587af186dbe9cf95b95ab7c42d1a",
+      "source_sha256": "d97dd913146409052681add7bb779d12ca6a642f160245bebb6202a60526eca1",
+      "adapted_sha256": "c4e6f3ab1b2a1c741479debe893fa6d04d504eeca7c19766e3d426ab54178605"
+    },
+    {
+      "path": "formal/CyclicT2Completion.lean",
+      "git_blob": "c7fbe9f647843876677d347653a40c571f392f9a",
+      "source_sha256": "7fc17aa948a0d03f0e0327191f9ff6b942ec0f57dabc70aa73ad5bdfe38b8584",
+      "adapted_sha256": "789517535181536e2ff737cd470e5a70e36a4654969c23fdcb910493e1e4df97"
+    }
+  ]
+}

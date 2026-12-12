@@ -1,0 +1,6 @@
+import ReviewSpec
+import Fuglede
+-- The set size has been deliberately changed to 2*q*r+1. This type check must fail.
+#check (@Independent.two_odd_primes : ∀ {q r N : ℕ} [NeZero N],
+    Nat.Prime q → Nat.Prime r → 2 < q → q < r →
+    N = (2*q*r)^2 → ReviewSpec.InputOutput N (2*q*r + 1))
