@@ -1,0 +1,490 @@
+def FugledeCyclic.charPair : (N : ℕ) → ZMod N → ZMod N → ℂ :=
+fun N x y => Complex.exp (2 * ↑Real.pi * Complex.I * ↑(x * y).val / ↑N)
+def FugledeCyclic.IsSpectralPair : (N : ℕ) → [NeZero N] → Finset (ZMod N) → Finset (ZMod N) → Prop :=
+fun N [NeZero N] A B =>
+  A.Nonempty ∧ A.card = B.card ∧ ∀ b₁ ∈ B, ∀ b₂ ∈ B, b₁ ≠ b₂ → ∑ a ∈ A, FugledeCyclic.charPair N a (b₁ - b₂) = 0
+def FugledeCyclic.IsSpectral : (N : ℕ) → [NeZero N] → Finset (ZMod N) → Prop :=
+fun N [NeZero N] A => ∃ B, FugledeCyclic.IsSpectralPair N A B
+def FugledeCyclic.TilesWith : (N : ℕ) → Finset (ZMod N) → Finset (ZMod N) → Prop :=
+fun N A D => A.Nonempty ∧ D.Nonempty ∧ ∀ (g : ZMod N), ∃! z, z.1 ∈ A ∧ z.2 ∈ D ∧ z.1 + z.2 = g
+def FugledeCyclic.Tiles : (N : ℕ) → Finset (ZMod N) → Prop :=
+fun N A => ∃ D, FugledeCyclic.TilesWith N A D
+def Independent.Common : (N : ℕ) → ℕ → [NeZero N] → Prop :=
+fun N c [NeZero N] =>
+  ∀ (B : Finset (ZMod N)),
+    ∃ T, ∀ (A : Finset (ZMod N)), A.card = c → FugledeCyclic.IsSpectralPair N A B → FugledeCyclic.TilesWith N A T
+def Cofactor.Cubic.SmallTest : ℕ → ℕ → Prop :=
+fun c r => ∀ {u : ℕ}, 0 < u → u ≤ c → r ∣ u → c.Coprime u
+def Cofactor.Cubic.Link : {N : ℕ} → ℕ → ℕ → ℕ → ℕ → Finset (ZMod N) → Finset (ZMod N) → Prop :=
+fun {N} h r i j A B =>
+  ∃ x ∈ A,
+    ∃ y ∈ A,
+      FugledeCyclic.red (r ^ i) x = FugledeCyclic.red (r ^ i) y ∧
+        FugledeCyclic.red (r ^ (i + 1)) x ≠ FugledeCyclic.red (r ^ (i + 1)) y ∧
+          ∃ b, Cofactor.Cubic.gram h (FugledeCyclic.fiber B (r ^ j) b) x y ≠ 0
+structure Fuglede.Middle.Setup (N h p q r a b : ℕ) : Prop
+number of parameters: 7
+fields:
+  Fuglede.Middle.Setup.hp : Nat.Prime p
+  Fuglede.Middle.Setup.hq : Nat.Prime q
+  Fuglede.Middle.Setup.hr : Nat.Prime r
+  Fuglede.Middle.Setup.hpq : p < q
+  Fuglede.Middle.Setup.hqr : q < r
+  Fuglede.Middle.Setup.hh : h = p ^ a * r
+  Fuglede.Middle.Setup.he : N = h * q ^ b
+constructor:
+  Fuglede.Middle.Setup.mk {N h p q r a b : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (hr : Nat.Prime r) (hpq : p < q)
+    (hqr : q < r) (hh : h = p ^ a * r) (he : N = h * q ^ b) : Fuglede.Middle.Setup N h p q r a b
+def Fuglede.Middle.part : {N : ℕ} → Finset (ZMod N) → (q : ℕ) → ℕ → ZMod q → Finset (ZMod N) :=
+fun {N} B q d t => FugledeCyclic.layer B q d fun x => t
+@Fuglede.all_powers_common : ∀ {N p q r a b n : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r → p < q → q < r → 0 < b → 0 < n → N = p ^ a * q ^ b * r ^ n → Independent.Common N (p * q * r)
+@Fuglede.all_powers_unitary : ∀ {N p q r a b n : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            0 < b →
+              0 < n →
+                N = p ^ a * q ^ b * r ^ n →
+                  ∀ (B : Finset (ZMod N)),
+                    ∃ T,
+                      ∀ (A : Finset (ZMod N)),
+                        A.card = p * q * r →
+                          B.card = p * q * r →
+                            (have U :=
+                                Matrix.of fun x y =>
+                                  Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+                              U.conjTranspose * U = 1) →
+                              Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.all_powers_fourier : ∀ {N p q r a b n : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            0 < b →
+              0 < n →
+                N = p ^ a * q ^ b * r ^ n →
+                  ∀ (B : Finset (ZMod N)),
+                    ∃ T,
+                      ∀ (A : Finset (ZMod N)),
+                        A.card = p * q * r →
+                          B.card = p * q * r →
+                            (∀ u ∈ B,
+                                ∀ v ∈ B,
+                                  u ≠ v →
+                                    ∑ x ∈ A, Complex.exp (2 * ↑Real.pi * Complex.I * ↑(x * (u - v)).val / ↑N) = 0) →
+                              Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.all_powers_tiles : ∀ {N p q r a b n : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            0 < b →
+              0 < n →
+                N = p ^ a * q ^ b * r ^ n →
+                  ∀ {A B : Finset (ZMod N)},
+                    A.card = p * q * r →
+                      FugledeCyclic.IsSpectralPair N A B → FugledeCyclic.Tiles N A ∧ FugledeCyclic.Tiles N B
+@Fuglede.common : ∀ {N p q r : ℕ} [inst : NeZero N],
+  Nat.Prime p → Nat.Prime q → Nat.Prime r → p < q → q < r → N = (p * q * r) ^ 2 → ∀ (m : ℕ), Independent.Common N m
+@Fuglede.common_complement : ∀ {N p q r : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = (p * q * r) ^ 2 →
+              ∀ (B : Finset (ZMod N)),
+                ∃ T, ∀ (A : Finset (ZMod N)), FugledeCyclic.IsSpectralPair N A B → FugledeCyclic.TilesWith N A T
+@Fuglede.common_unitary : ∀ {N p q r : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = (p * q * r) ^ 2 →
+              ∀ (B : Finset (ZMod N)),
+                ∃ T,
+                  ∀ (A : Finset (ZMod N)),
+                    A.Nonempty →
+                      A.card = B.card →
+                        (have U :=
+                            Matrix.of fun x y =>
+                              Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+                          U.conjTranspose * U = 1) →
+                          Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.common_fourier : ∀ {N p q r : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = (p * q * r) ^ 2 →
+              ∀ (B : Finset (ZMod N)),
+                ∃ T,
+                  ∀ (A : Finset (ZMod N)),
+                    A.Nonempty →
+                      A.card = B.card →
+                        (∀ u ∈ B,
+                            ∀ v ∈ B,
+                              u ≠ v → ∑ x ∈ A, Complex.exp (2 * ↑Real.pi * Complex.I * ↑(x * (u - v)).val / ↑N) = 0) →
+                          Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.pair_tiles : ∀ {N p q r : ℕ} [inst : NeZero N] {A B : Finset (ZMod N)},
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = (p * q * r) ^ 2 → FugledeCyclic.IsSpectralPair N A B → FugledeCyclic.Tiles N A ∧ FugledeCyclic.Tiles N B
+@Fuglede.spectral_tiles : ∀ {N p q r : ℕ} [inst : NeZero N] {A : Finset (ZMod N)},
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r → p < q → q < r → N = (p * q * r) ^ 2 → FugledeCyclic.IsSpectral N A → FugledeCyclic.Tiles N A
+@Fuglede.spectral_bijective : ∀ {N p q r : ℕ} [inst : NeZero N] {A : Finset (ZMod N)},
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r → N = (p * q * r) ^ 2 → FugledeCyclic.IsSpectral N A → ∃ T, Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.spectral_divides : ∀ {N p q r : ℕ} [inst : NeZero N] {A : Finset (ZMod N)},
+  Nat.Prime p →
+    Nat.Prime q → Nat.Prime r → p < q → q < r → N = (p * q * r) ^ 2 → FugledeCyclic.IsSpectral N A → A.card ∣ N
+@Fuglede.unitary_tiles : ∀ {N p q r : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = (p * q * r) ^ 2 →
+              ∀ (A B : Finset (ZMod N)),
+                A.Nonempty →
+                  A.card = B.card →
+                    (have U :=
+                        Matrix.of fun x y =>
+                          Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+                      U.conjTranspose * U = 1) →
+                      ∃ T, Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.transfer : ∀ {N r h c n : ℕ} [inst : NeZero N] [NeZero h] [inst_2 : NeZero (h * r)],
+  Nat.Prime r →
+    2 < r →
+      0 < n →
+        0 < c →
+          N = h * r ^ n →
+            r.Coprime h →
+              (∀ (u : ℕ), 0 < u → u ≤ c → r ∣ u → c.Coprime u) →
+                Independent.Common (h * r) (c * r) → Independent.Common N (c * r)
+@Fuglede.powers_unitary : ∀ {N p q r a b n : ℕ} [NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            p ^ a < p * q →
+              0 < n →
+                N = p ^ a * q ^ b * r ^ n →
+                  ∀ (B : Finset (ZMod N)),
+                    ∃ T,
+                      ∀ (A : Finset (ZMod N)),
+                        A.card = p * q * r →
+                          B.card = p * q * r →
+                            (have U :=
+                                Matrix.of fun x y =>
+                                  Complex.exp (2 * ↑Real.pi * Complex.I * (↑(↑x).val * ↑(↑y).val) / ↑N) / ↑√↑A.card;
+                              U.conjTranspose * U = 1) →
+                              Function.Bijective fun z => ↑z.1 + ↑z.2
+@Fuglede.Middle.capacity : ∀ {N h p q r a b : ℕ} [NeZero N] {B S : Finset (ZMod N)},
+  Fuglede.Middle.Setup N h p q r a b →
+    B.card = p * r * q →
+      (∀ x ∈ S,
+          ∀ y ∈ S, x ≠ y → FugledeCyclic.red r x = FugledeCyclic.red r y → Independent.coeff B (q ^ b • (x - y)) = 0) →
+        S.card ≤ p * r
+@Fuglede.Middle.first_forbidden : ∀ {N h p q r a b i j k l : ℕ} [inst : NeZero N] [NeZero h] [NeZero q]
+  {A B : Finset (ZMod N)},
+  Fuglede.Middle.Setup N h p q r a b →
+    FugledeCyclic.IsSpectralPair N A B →
+      A.card = p * r * q →
+        i + j + 1 = b →
+          k + l + 1 = b →
+            Cofactor.Cubic.Link h q i j A B →
+              Cofactor.Cubic.Link h q k l A B →
+                (∀ (x : ZMod N), q ∣ (FugledeCyclic.fiber A (q ^ (i + 1)) x).card) →
+                  (∀ (s d : ℕ), s + d + 1 = b → Cofactor.Cubic.Link h q s d A B → i ≤ s ∧ s ≤ k) → False
+@Fuglede.Middle.mem_part : ∀ {N q d : ℕ} {B : Finset (ZMod N)} {x : ZMod N} {t : ZMod q},
+  x ∈ Fuglede.Middle.part B q d t ↔ x ∈ B ∧ Cofactor.Cubic.digit q d x = t
+@Fuglede.Middle.parts_sum : ∀ {N : ℕ} (B : Finset (ZMod N)) (q d : ℕ) [inst : NeZero q],
+  ∑ t, (Fuglede.Middle.part B q d t).card = B.card
+@Fuglede.Middle.part_sum : ∀ {N q d : ℕ} [NeZero N] [inst : NeZero q] {B : Finset (ZMod N)},
+  q ^ (d + 1) ∣ N →
+    ∀ (t : ZMod q),
+      (Fuglede.Middle.part B q d t).card =
+        ∑ z, (FugledeCyclic.fiber B (q ^ (d + 1)) (FugledeCyclic.chosen (fun x => t) z)).card
+@Fuglede.Middle.part_dvd : ∀ {N q d p : ℕ} [NeZero N] [NeZero q] {B : Finset (ZMod N)},
+  q ^ (d + 1) ∣ N →
+    (∀ (a : ZMod N), p ∣ (FugledeCyclic.fiber B (q ^ (d + 1)) a).card) →
+      ∀ (t : ZMod q), p ∣ (Fuglede.Middle.part B q d t).card
+@Fuglede.Middle.part_mod : ∀ {N q d p : ℕ} [NeZero N] [NeZero q] {B : Finset (ZMod N)},
+  q ^ (d + 1) ∣ N →
+    (∀ (x y : ZMod N),
+        FugledeCyclic.red (q ^ d) x = FugledeCyclic.red (q ^ d) y →
+          (FugledeCyclic.fiber B (q ^ (d + 1)) x).card ≡ (FugledeCyclic.fiber B (q ^ (d + 1)) y).card [MOD p]) →
+      ∀ (s t : ZMod q), (Fuglede.Middle.part B q d s).card ≡ (Fuglede.Middle.part B q d t).card [MOD p]
+@Fuglede.Middle.part_mod_dvd : ∀ {N q d p : ℕ} [NeZero N] [NeZero q] {B : Finset (ZMod N)},
+  q ^ (d + 1) ∣ N →
+    p.Coprime q →
+      p ∣ B.card →
+        (∀ (x y : ZMod N),
+            FugledeCyclic.red (q ^ d) x = FugledeCyclic.red (q ^ d) y →
+              (FugledeCyclic.fiber B (q ^ (d + 1)) x).card ≡ (FugledeCyclic.fiber B (q ^ (d + 1)) y).card [MOD p]) →
+          ∀ (t : ZMod q), p ∣ (Fuglede.Middle.part B q d t).card
+@Fuglede.Middle.empty_part_dvd : ∀ {N q d p : ℕ} [NeZero N] [NeZero q] {B : Finset (ZMod N)},
+  q ^ (d + 1) ∣ N →
+    (∀ (x y : ZMod N),
+        FugledeCyclic.red (q ^ d) x = FugledeCyclic.red (q ^ d) y →
+          (FugledeCyclic.fiber B (q ^ (d + 1)) x).card ≡ (FugledeCyclic.fiber B (q ^ (d + 1)) y).card [MOD p]) →
+      ∀ {t : ZMod q},
+        (Fuglede.Middle.part B q d t).card = 0 → ∀ (x : ZMod N), p ∣ (FugledeCyclic.fiber B (q ^ (d + 1)) x).card
+@Fuglede.Middle.part_must_miss : ∀ {N q j d c : ℕ} [NeZero q] {B : Finset (ZMod N)},
+  B.card = c * q →
+    d < j →
+      (∃ x, c < (FugledeCyclic.fiber B (q ^ j) x).card) →
+        (∀ (t : ZMod q), c ∣ (Fuglede.Middle.part B q d t).card) → ∃ t, (Fuglede.Middle.part B q d t).card = 0
+@Fuglede.Middle.part_nonempty : ∀ {N q h i j b : ℕ} [inst : NeZero N] [NeZero q] [NeZero h] {A B : Finset (ZMod N)},
+  Nat.Prime q →
+    N = h * q ^ b →
+      q.Coprime h →
+        i + j + 1 = b →
+          FugledeCyclic.IsSpectralPair N A B →
+            Cofactor.Cubic.Link h q i j A B → ∀ (t : ZMod q), (Fuglede.Middle.part B q j t).Nonempty
+@Fuglede.Middle.prefix_divides : ∀ {N q h j d b c : ℕ} [NeZero N] [NeZero q] {B : Finset (ZMod N)},
+  Nat.Prime q →
+    N = h * q ^ b →
+      j ≤ b →
+        d ≤ j →
+          (∀ (x : ZMod N), c ∣ (FugledeCyclic.fiber B (q ^ j) x).card) →
+            ∀ (x : ZMod N), c ∣ (FugledeCyclic.fiber B (q ^ d) x).card
+@Fuglede.Middle.Setup.pq : ∀ {N h p q r a b : ℕ}, Fuglede.Middle.Setup N h p q r a b → p.Coprime q
+@Fuglede.Middle.Setup.pr : ∀ {N h p q r a b : ℕ}, Fuglede.Middle.Setup N h p q r a b → p.Coprime r
+@Fuglede.Middle.Setup.qr : ∀ {N h p q r a b : ℕ}, Fuglede.Middle.Setup N h p q r a b → q.Coprime r
+@Fuglede.Middle.Setup.qh : ∀ {N h p q r a b : ℕ}, Fuglede.Middle.Setup N h p q r a b → q.Coprime h
+@Fuglede.Middle.Setup.q2 : ∀ {N h p q r a b : ℕ}, Fuglede.Middle.Setup N h p q r a b → 2 < q
+@Fuglede.Middle.deep : ∀ {N h p q r a b i j : ℕ} [inst : NeZero N] [NeZero h] [NeZero q] {A B : Finset (ZMod N)},
+  Fuglede.Middle.Setup N h p q r a b →
+    FugledeCyclic.IsSpectralPair N A B →
+      A.card = p * r * q →
+        i + j + 1 = b →
+          Cofactor.Cubic.Link h q i j A B →
+            (∀ (x : ZMod N), q ∣ (FugledeCyclic.fiber A (q ^ (i + 1)) x).card) →
+              (∀ (y : ZMod N), r ∣ (FugledeCyclic.fiber B (q ^ (j + 1)) y).card) ∧
+                ∃ y, p * r < (FugledeCyclic.fiber B (q ^ j) y).card
+@Fuglede.Middle.gap : ∀ {N h p q r a b i j k l d : ℕ} [inst : NeZero N] [NeZero h] [NeZero q] {A B : Finset (ZMod N)},
+  Fuglede.Middle.Setup N h p q r a b →
+    FugledeCyclic.IsSpectralPair N A B →
+      A.card = p * r * q →
+        i + j + 1 = b →
+          k + l + 1 = b →
+            Cofactor.Cubic.Link h q i j A B →
+              Cofactor.Cubic.Link h q k l A B →
+                (∀ (x : ZMod N), q ∣ (FugledeCyclic.fiber A (q ^ (i + 1)) x).card) →
+                  l ≤ d →
+                    d < j →
+                      (∀ (x y : ZMod N),
+                          FugledeCyclic.red (q ^ d) x = FugledeCyclic.red (q ^ d) y →
+                            (FugledeCyclic.fiber B (q ^ (d + 1)) x).card ≡
+                              (FugledeCyclic.fiber B (q ^ (d + 1)) y).card [MOD p]) →
+                        False
+@Fuglede.Middle.count_from_equal : ∀ {N p a : ℕ} [NeZero N] {U V : Finset (ZMod N)} {z : ZMod N},
+  Nat.Prime p → addOrderOf z ∣ p ^ a → Independent.coeff U z = Independent.coeff V z → U.card ≡ V.card [MOD p]
+@Fuglede.Middle.pure_difference : ∀ {N h p q r a b : ℕ} [NeZero N] {x y : ZMod N},
+  Fuglede.Middle.Setup N h p q r a b →
+    FugledeCyclic.red r x = FugledeCyclic.red r y → addOrderOf (q ^ b • (x - y)) ∣ p ^ a
+@Fuglede.Middle.gram_coeff : ∀ {N h q b : ℕ} [NeZero N] [NeZero h],
+  N = h * q ^ b →
+    ∀ (U : Finset (ZMod N)) (x y : ZMod N), Cofactor.Cubic.gram h U x y = Independent.coeff U (q ^ b • (x - y))
+@Fuglede.Middle.selected_orth : ∀ {N h p q r a b i j k l : ℕ} [inst : NeZero N] [NeZero h] [NeZero q]
+  {A B : Finset (ZMod N)} {x y : ZMod N},
+  Fuglede.Middle.Setup N h p q r a b →
+    FugledeCyclic.IsSpectralPair N A B →
+      A.card = p * r * q →
+        i + j + 1 = b →
+          k + l + 1 = b →
+            Cofactor.Cubic.Link h q i j A B →
+              Cofactor.Cubic.Link h q k l A B →
+                (∀ (x : ZMod N), q ∣ (FugledeCyclic.fiber A (q ^ (i + 1)) x).card) →
+                  (∀ (s d : ℕ), s + d + 1 = b → Cofactor.Cubic.Link h q s d A B → i ≤ s ∧ s ≤ k) →
+                    ∀ {t : ZMod q},
+                      x ∈ Fuglede.Middle.part A q i t →
+                        y ∈ Fuglede.Middle.part A q i t →
+                          x ≠ y →
+                            FugledeCyclic.red r x = FugledeCyclic.red r y → Independent.coeff B (q ^ b • (x - y)) = 0
+@Fuglede.Middle.unique_place : ∀ {N h p q r a b : ℕ} [inst : NeZero N] [NeZero h] [NeZero q] {A B : Finset (ZMod N)},
+  Fuglede.Middle.Setup N h p q r a b →
+    0 < b →
+      FugledeCyclic.IsSpectralPair N A B →
+        A.card = p * r * q → ∃ i j, i + j + 1 = b ∧ ∀ (k l : ℕ), k + l + 1 = b → Cofactor.Cubic.Link h q k l A B → k = i
+@Fuglede.Middle.transfer_middle : ∀ {N h p q r a b : ℕ} [inst : NeZero N] [NeZero h] [NeZero q],
+  Fuglede.Middle.Setup N h p q r a b →
+    0 < b → ∀ [inst_3 : NeZero (h * q)], Independent.Common (h * q) (p * r * q) → Independent.Common N (p * r * q)
+@Short.classify : ∀ {N p q r : ℕ} [inst : NeZero N],
+  Nat.Prime p → Nat.Prime q → Nat.Prime r → p < q → q < r → N = (p * q * r) ^ 2 → ∀ (m : ℕ), Independent.Common N m
+@Short.odd : ∀ {N p q r m : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r → 2 < p → p < q → q < r → N = (p * q * r) ^ 2 → 0 < m → p ∣ m → q ∣ m → r ∣ m → Independent.Common N m
+@Short.even : ∀ {N q r m : ℕ} [inst : NeZero N],
+  Nat.Prime q → Nat.Prime r → 2 < q → q < r → N = (2 * q * r) ^ 2 → 0 < m → q ∣ m → r ∣ m → Independent.Common N m
+@Short.one_qr : ∀ {N a q r : ℕ} [inst : NeZero N],
+  Nat.Prime q → Nat.Prime r → 2 < q → q < r → 0 < a → N = 2 ^ a * q ^ 2 * r → Independent.Common N (q * r)
+@Short.powers_qr : ∀ {N a n q r : ℕ} [inst : NeZero N],
+  Nat.Prime q → Nat.Prime r → 2 < q → q < r → 0 < a → 0 < n → N = 2 ^ a * q ^ 2 * r ^ n → Independent.Common N (q * r)
+@Short.powers_three : ∀ {N b n q r : ℕ} [inst : NeZero N],
+  Nat.Prime q → Nat.Prime r → 3 < q → q < r → 0 < n → N = 4 * q ^ b * r ^ n → Independent.Common N (3 * q * r)
+@Short.no_three : ∀ {N b n q r : ℕ} [inst : NeZero N],
+  Nat.Prime q →
+    Nat.Prime r →
+      3 < q →
+        q < r →
+          0 < n →
+            N = 4 * q ^ b * r ^ n →
+              ∀ {A B : Finset (ZMod N)}, FugledeCyclic.IsSpectralPair N A B → A.card = 3 * q * r → False
+@Short.root : ∀ {N p q r : ℕ} [inst : NeZero N],
+  Nat.Prime p → Nat.Prime q → Nat.Prime r → p < q → q < r → N = (p * q * r) ^ 2 → Independent.Common N (p * q * r)
+@Cofactor.exclude_cofactor : ∀ {N p q r t : ℕ} [inst : NeZero N] {A B : Finset (ZMod N)},
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        2 < p →
+          p < q →
+            q < r →
+              N = (p * q * r) ^ 2 →
+                1 < t → t.Coprime (p * q * r) → FugledeCyclic.IsSpectralPair N A B → A.card = p * q * r * t → False
+@Cofactor.Cubic.transfer_common : ∀ {N h r n p q : ℕ} [inst : NeZero N] [NeZero h] [NeZero r],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r →
+        p < q →
+          q < r →
+            N = h * r ^ n →
+              r.Coprime h →
+                0 < n →
+                  ∀ [inst_3 : NeZero (h * r)], Independent.Common (h * r) (p * q * r) → Independent.Common N (p * q * r)
+@Cofactor.Cubic.transfer_small : ∀ {N h r n c : ℕ} [inst : NeZero N] [NeZero h] [NeZero r],
+  Nat.Prime r →
+    2 < r →
+      0 < c →
+        c < r →
+          N = h * r ^ n →
+            r.Coprime h →
+              0 < n → ∀ [inst_3 : NeZero (h * r)], Independent.Common (h * r) (c * r) → Independent.Common N (c * r)
+@Cofactor.Cubic.transfer_test : ∀ {N h r n c : ℕ} [inst : NeZero N] [NeZero h] [NeZero r],
+  Nat.Prime r →
+    2 < r →
+      Cofactor.Cubic.SmallTest c r →
+        N = h * r ^ n →
+          r.Coprime h →
+            0 < n →
+              r.Coprime c →
+                ∀ [inst_3 : NeZero (h * r)], Independent.Common (h * r) (c * r) → Independent.Common N (c * r)
+@Cofactor.Cubic.single_cut : ∀ {N h c r n : ℕ} [inst : NeZero N] [NeZero h] [NeZero r] {A B : Finset (ZMod N)},
+  Nat.Prime r →
+    2 < r →
+      Cofactor.Cubic.SmallTest c r →
+        N = h * r ^ n →
+          r.Coprime h →
+            0 < n →
+              FugledeCyclic.IsSpectralPair N A B →
+                A.card = c * r →
+                  ∃ i j, i + j + 1 = n ∧ ∀ (k l : ℕ), k + l + 1 = n → Cofactor.Cubic.Link h r k l A B → k = i
+@Cofactor.Cubic.position : ∀ {N h r n i j c : ℕ} [inst : NeZero N] [NeZero h] [NeZero r] {A B : Finset (ZMod N)},
+  Nat.Prime r →
+    N = h * r ^ n →
+      r.Coprime h →
+        r.Coprime c →
+          i + j + 1 = n →
+            FugledeCyclic.IsSpectralPair N A B →
+              A.card = c * r →
+                ∀ [inst : NeZero (h * r)],
+                  Independent.Common (h * r) (c * r) →
+                    (∀ (k l : ℕ), k + l + 1 = n → Cofactor.Cubic.Link h r k l A B → k = i) →
+                      Cofactor.Cubic.DivisibleCounts r j B ∧ ¬Cofactor.Cubic.DivisibleCounts r (j + 1) B
+@Cofactor.Cubic.strip_to_digit : ∀ {N h r n i j : ℕ} [inst : NeZero N] [NeZero h] [NeZero r] {A B : Finset (ZMod N)}
+  {x y : ZMod N},
+  Nat.Prime r →
+    N = h * r ^ n →
+      r.Coprime h →
+        i + j + 1 = n →
+          FugledeCyclic.IsSpectralPair N A B →
+            (∀ (k l : ℕ), k + l + 1 = n → Cofactor.Cubic.Link h r k l A B → k = i) →
+              x ∈ A →
+                y ∈ A →
+                  x ≠ y →
+                    ∀ (t : ZMod r),
+                      (FugledeCyclic.red (r ^ i) x = FugledeCyclic.red (r ^ i) y →
+                          (t = 0 ↔ FugledeCyclic.red (r ^ (i + 1)) x = FugledeCyclic.red (r ^ (i + 1)) y)) →
+                        ∑ b ∈ B,
+                            FugledeCyclic.charPair h (FugledeCyclic.red h b)
+                                (FugledeCyclic.red h x - FugledeCyclic.red h y) *
+                              FugledeCyclic.charPair r (Cofactor.Cubic.digit r j b) t =
+                          0
+@Cofactor.Cubic.collapse : ∀ {N M h r n i j : ℕ} [inst : NeZero N] [inst_1 : NeZero M] [NeZero h] [NeZero r]
+  {A B : Finset (ZMod N)},
+  Nat.Prime r →
+    N = h * r ^ n →
+      r.Coprime h →
+        M = h * r →
+          i + j + 1 = n →
+            FugledeCyclic.IsSpectralPair N A B →
+              (∀ (k l : ℕ), k + l + 1 = n → Cofactor.Cubic.Link h r k l A B → k = i) →
+                ∀ {F : ZMod N → ZMod M},
+                  Cofactor.Cubic.Encodes h r i F →
+                    ∀ (g : ZMod N),
+                      Set.InjOn (Cofactor.Cubic.rowCode F g) ↑A ∧
+                        Set.InjOn (Cofactor.Cubic.colCode M h r j) ↑B ∧
+                          FugledeCyclic.IsSpectralPair M (Finset.image (Cofactor.Cubic.rowCode F g) A)
+                            (Finset.image (Cofactor.Cubic.colCode M h r j) B)
+@Cofactor.Cubic.at_cut : ∀ {N h r n i j c : ℕ} [inst : NeZero N] [NeZero h] [NeZero r],
+  Nat.Prime r →
+    N = h * r ^ n →
+      r.Coprime h →
+        i + j + 1 = n →
+          ∀ [inst_3 : NeZero (h * r)],
+            Independent.Common (h * r) (c * r) →
+              ∀ (B : Finset (ZMod N)),
+                ∃ D,
+                  ∀ (A : Finset (ZMod N)),
+                    A.card = c * r →
+                      FugledeCyclic.IsSpectralPair N A B →
+                        (∀ (k l : ℕ), k + l + 1 = n → Cofactor.Cubic.Link h r k l A B → k = i) →
+                          FugledeCyclic.TilesWith N A D
+@Cofactor.Cubic.flexible_common : ∀ {N p q r a b n : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q →
+      Nat.Prime r → p < q → q < r → p ^ a < p * q → 0 < n → N = p ^ a * q ^ b * r ^ n → Independent.Common N (p * q * r)
+@Cofactor.Cubic.larger_exponents : ∀ {N p q r b n : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q → Nat.Prime r → p < q → q < r → 0 < n → N = p ^ 2 * q ^ b * r ^ n → Independent.Common N (p * q * r)
+@Cofactor.Cubic.OddPower.odd_saturated : ∀ {N q r n a : ℕ} [inst : NeZero N],
+  Nat.Prime q → Nat.Prime r → 2 < q → q < r → N = 2 ^ a * (q ^ 2 * r ^ n) → 0 < a → Independent.Common N (q * r ^ n)
+@Independent.defect_congr : ∀ {ι τ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype τ]
+  [DecidableEq τ],
+  2 < Fintype.card τ →
+    ∀ (D : τ → Matrix ι ι ℂ) {k : ℕ},
+      k ≠ 0 →
+        (∀ (t : τ), (D t).PosSemidef) →
+          ∑ t, D t ≤ ↑k • 1 →
+            (∀ (t s : τ), ↑k • D t - D t * D t = ↑k • D s - D s * D s) →
+              ∀ (t s : τ) {a b : ℕ}, (D t).trace = ↑a → (D s).trace = ↑b → a ≡ b [MOD k]
+@Independent.common_pair_square : ∀ {N p q m : ℕ} [inst : NeZero N],
+  Nat.Prime p → Nat.Prime q → p < q → N = (p * q) ^ 2 → Independent.Common N m
+@Independent.common_two_saturated : ∀ {N s p q m : ℕ} [inst : NeZero N],
+  Nat.Prime p →
+    Nat.Prime q → p < q → N = p ^ 2 * s * q ^ 2 → p.Coprime s → q.Coprime s → p * s * q ∣ m → Independent.Common N m
+@Independent.lift_common : ∀ {N h P a b c : ℕ} [inst : NeZero N] [inst_1 : NeZero h],
+  Nat.Prime P →
+    2 < P →
+      N = h * P ^ a → P.Coprime h → P.Coprime c → h < P * c → Independent.Common h c → Independent.Common N (P ^ b * c)

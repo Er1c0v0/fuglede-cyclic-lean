@@ -1,0 +1,7 @@
+Local modules including root 40
+Theorem declarations and axiom queries 226
+Explicit theorem types 64
+Axis argument Atoms Baseline CofAll CofAxes CofBase CofCapacity CofCube CofDominance CofProjection Counts GeneralLift Inputs OddOrders Period Prime Reduction Selected Sparse TwoSquares
+One digit Atoms Baseline Counts CubicCut CubicDigit CubicEncode CubicLift CubicMain CubicPosition CubicTrace CubicUnique GeneralLift Inputs Period Reduction Trace TwoSquares
+Odd sizes Atoms Baseline Counts CubicCut CubicDigit CubicTrace CubicUnique GeneralLift Inputs OddOrders OddPowerCommon OddPowerOrders Period Reduction Trace TwoSquares
+All powers AllPowers Atoms Baseline Counts CubicCut CubicDigit CubicEncode CubicLift CubicPosition CubicTrace CubicUnique GeneralLift Inputs MiddleCap MiddleCount MiddleGap MiddleOrth MiddleUnique Period Reduction Trace TwoSquares
